@@ -1,0 +1,11 @@
+# Lokal starten:
+#   podman-compose up --build     (oder: docker compose up --build)
+services:
+  kanban:
+    build: .
+    image: kanban:dev
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    # HEALTHCHECK kommt aus dem Dockerfile.
